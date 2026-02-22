@@ -1,0 +1,789 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="zh-TW"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;樂活五線譜分析工具 - 光速個股版&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>:root {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--bg-color: #f0f4f8;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--container-bg: #ffffff;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--text-main: #2c3e50;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--text-muted: #7f8c8d;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--border-color: #cbd5e1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--card-bg: #ffffff;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--input-bg: #f8fafc;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--note-bg: #f8f9fa;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--highlight: #3498db;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--loading-bg: #fff3e0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--name-bg: #e8f4fd;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>[data-theme="dark"] {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--bg-color: #121212;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--container-bg: #1e1e1e;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--text-main: #e0e0e0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--text-muted: #aaaaaa;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--border-color: #333333;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--card-bg: #2a2a2a;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--input-bg: #2a2a2a;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--note-bg: #2a2a2a;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--highlight: #5dade2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--loading-bg: #3e2723;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--name-bg: #154360;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body { font-family: "Microsoft JhengHei", Arial, sans-serif; background-color: var(--bg-color); padding: 20px; color: var(--text-main); transition: background-color 0.3s, color 0.3s; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.container { max-width: 900px; margin: 0 auto; background: var(--container-bg); padding: 35px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); transition: background-color 0.3s; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>h1 { text-align: center; color: var(--text-main); font-size: 28px; margin-bottom: 30px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>h1 i { color: var(--highlight); margin-right: 10px; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.target-selector { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.target-selector label { font-size: 16px; font-weight: bold; color: var(--text-main); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.target-selector label i { color: #f39c12; margin-right: 5px; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.search-box { display: flex; align-items: center; gap: 10px; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.autocomplete-wrapper { position: relative; display: inline-block; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>input[type="text"] {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 10px 15px; font-size: 16px; border: 1px solid var(--border-color);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 8px; width: 220px; outline: none; transition: all 0.3s;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: var(--input-bg); color: var(--text-main); text-align: left;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>input[type="text"]:focus { border-color: var(--highlight); box-shadow: 0 0 5px rgba(52,152,219,0.3); }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.autocomplete-items {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: absolute; border: 1px solid var(--border-color); border-top: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>z-index: 999; top: 100%; left: 0; right: 0; background-color: var(--card-bg);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>max-height: 250px; overflow-y: auto; border-radius: 0 0 8px 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 10px rgba(0,0,0,0.15); display: none; text-align: left;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.autocomplete-items div {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 10px 15px; cursor: pointer; color: var(--text-main);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid var(--border-color); font-size: 15px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.autocomplete-items div:last-child { border-bottom: none; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.autocomplete-items div:hover { background-color: var(--name-bg); color: var(--highlight); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.autocomplete-items strong { color: var(--highlight); }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.search-btn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 10px 20px; font-size: 16px; font-weight: bold; border: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: var(--highlight); color: white; border-radius: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cursor: pointer; transition: background-color 0.3s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.search-btn:hover { filter: brightness(0.9); }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.target-name-display {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text-align: center; font-size: 20px; font-weight: bold; color: var(--text-main);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-bottom: 15px; padding: 12px; background-color: var(--name-bg);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 8px; display: none; border-left: 5px solid var(--highlight);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.target-name-display span { color: #e74c3c; margin-left: 8px; font-size: 22px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.stock-info-cards { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; display: none; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.info-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 15px 25px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); min-width: 140px; transition: background-color 0.3s, border-color 0.3s; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.info-card i { color: var(--highlight); margin-bottom: 8px; font-size: 22px; display: block; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.info-card span { font-size: 13px; color: var(--text-muted); display: block; font-weight: bold; margin-bottom: 5px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.info-card strong { font-size: 20px; color: var(--text-main); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.info-card strong.price { color: #e74c3c; font-size: 24px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.controls-row { display: flex; justify-content: center; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.time-filters { display: flex; gap: 12px; flex-wrap: wrap; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.time-filters button {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 10px 20px; font-size: 15px; font-weight: bold; border: 2px solid var(--highlight);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: transparent; color: var(--highlight); border-radius: 25px;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cursor: pointer; transition: all 0.2s ease-in-out;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex; align-items: center; gap: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.time-filters button:hover, .time-filters button.active {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: var(--highlight); color: white; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(52,152,219,0.3);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.time-filters button:disabled { border-color: var(--border-color); color: var(--text-muted); cursor: not-allowed; transform: none; box-shadow: none; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.download-btn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 42px; height: 42px; padding: 0; font-size: 18px; border: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: #27ae60; color: white; border-radius: 50%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cursor: pointer; transition: all 0.2s ease-in-out;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex; align-items: center; justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.download-btn:hover { background-color: #2ecc71; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(39,174,96,0.3); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#loading { display: none; text-align: center; color: #e67e22; font-size: 16px; font-weight: bold; margin-bottom: 15px; padding: 10px; background-color: var(--loading-bg); border-radius: 8px; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#exportWrapper {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: var(--container-bg);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 20px 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: background-color 0.3s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#exportTitle {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text-align: center; font-size: 18px; font-weight: bold;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: var(--text-main); margin-bottom: 15px; display: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.custom-legend-container {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex; flex-direction: column; align-items: center; gap: 10px;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-bottom: 15px; font-size: 13px; font-weight: bold;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.legend-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.legend-item { display: flex; align-items: center; cursor: pointer; color: var(--text-muted); transition: opacity 0.2s; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.legend-item:hover { opacity: 0.7; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.legend-item.hidden { text-decoration: line-through; opacity: 0.4; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.legend-box { width: 30px; height: 3px; margin-right: 6px; display: inline-block; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.legend-box.dashed { border-top: 2px dashed; height: 0; background: transparent !important; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.note { text-align: center; font-size: 14.5px; color: var(--text-muted); margin-top: 25px; line-height: 1.8; background-color: var(--note-bg); padding: 15px; border-radius: 8px; border-left: 4px solid var(--highlight); text-align: left; transition: background-color 0.3s; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.note i { margin-right: 5px; color: var(--highlight); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.theme-toggle {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: fixed; bottom: 30px; right: 30px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: var(--container-bg); color: var(--text-main);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 2px solid var(--border-color); border-radius: 50%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 55px; height: 55px; font-size: 22px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex; align-items: center; justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease; z-index: 1000;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.theme-toggle:hover { transform: scale(1.1); border-color: var(--highlight); color: var(--highlight); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="切換深色/淺色模式"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;i class="fas fa-moon"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div class="container"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1&gt;&lt;i class="fas fa-chart-line"&gt;&lt;/i&gt;股市樂活五線譜分析系統&lt;/h1&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="target-selector"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label for="stockSelector"&gt;&lt;i class="fas fa-search-dollar"&gt;&lt;/i&gt;輸入標的&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="search-box"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="autocomplete-wrapper"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="stockSelector" placeholder="輸入代號或名稱 (如 2330 或 AAPL)" value="2330" autocomplete="off"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="autocompleteList" class="autocomplete-items"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="fetchRealData()" class="search-btn"&gt;&lt;i class="fas fa-search"&gt;&lt;/i&gt; 查詢&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="targetNameDisplay" class="target-name-display"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i class="fas fa-th-large"&gt;&lt;/i&gt; 目前檢視：&lt;span id="targetNameText"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="stockInfoCards" class="stock-info-cards"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="info-card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;i class="fas fa-calendar-alt"&gt;&lt;/i&gt; &lt;span&gt;掛牌/上市時間&lt;/span&gt; &lt;strong id="infoListDate"&gt;-&lt;/strong&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="info-card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;i class="fas fa-hand-holding-usd"&gt;&lt;/i&gt; &lt;span&gt;最新配息&lt;/span&gt; &lt;strong id="infoDiv"&gt;-&lt;/strong&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="info-card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;i class="fas fa-dollar-sign"&gt;&lt;/i&gt; &lt;span&gt;即時股價&lt;/span&gt; &lt;strong id="infoPrice" class="price"&gt;-&lt;/strong&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="loading"&gt;&lt;i class="fas fa-space-shuttle"&gt;&lt;/i&gt; 啟動平行抓取引擎，光速連線中...&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="controls-row"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="time-filters" id="filterButtons"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="updateChart(5, this)" data-days="5"&gt;&lt;i class="fas fa-bolt"&gt;&lt;/i&gt; 1週&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="updateChart(20, this)" data-days="20"&gt;&lt;i class="fas fa-calendar-day"&gt;&lt;/i&gt; 1個月&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="updateChart(252, this)" data-days="252"&gt;&lt;i class="fas fa-calendar-alt"&gt;&lt;/i&gt; 1年&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="updateChart(756, this)" data-days="756"&gt;&lt;i class="fas fa-calendar-check"&gt;&lt;/i&gt; 3年&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="updateChart(1260, this)" data-days="1260" class="active"&gt;&lt;i class="fas fa-calendar-plus"&gt;&lt;/i&gt; 5年&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button onclick="downloadChart()" class="download-btn" title="下載圖表"&gt;&lt;i class="fas fa-camera"&gt;&lt;/i&gt;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="exportWrapper"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="exportTitle"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="customLegend" class="custom-legend-container"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;canvas id="lohasChart"&gt;&lt;/canvas&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="note"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i class="fas fa-info-circle"&gt;&lt;/i&gt; 註解：極悲觀線（綠色）通常視為相對低基期，極樂觀線（紅色）為相對高基期。&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i class="fas fa-bolt"&gt;&lt;/i&gt; 效能：已搭載 Promise.any() 平行處理引擎，跨市場代號自動光速識別。&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i class="fas fa-building"&gt;&lt;/i&gt; 擴充：全面支援台美股「大型權值個股」（如台積電、鴻海、聯發科、蘋果、輝達等）。</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let myChart = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let fullDatabase = { data: [], labels: [] };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let stockCache = {};<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let currentSymbolName = "";<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let displayTitleName = "";<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function initTheme() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const savedTheme = localStorage.getItem('lohas_theme') || 'light';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.documentElement.setAttribute('data-theme', savedTheme);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>updateThemeIcon(savedTheme);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function toggleTheme() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const currentTheme = document.documentElement.getAttribute('data-theme');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const newTheme = currentTheme === 'dark' ? 'light' : 'dark';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.documentElement.setAttribute('data-theme', newTheme);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>localStorage.setItem('lohas_theme', newTheme);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>updateThemeIcon(newTheme);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (myChart &amp;&amp; fullDatabase.data.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let activeBtn = document.querySelector('.time-filters button.active');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let daysToView = parseInt(activeBtn.getAttribute('data-days')) || 1260;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateChart(daysToView, activeBtn);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function updateThemeIcon(theme) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const icon = document.querySelector('#themeToggleBtn i');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (theme === 'dark') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>icon.className = 'fas fa-sun';<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>icon.className = 'fas fa-moon';<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>initTheme();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// 字典大擴充：加入台美股熱門個股</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const stockNameDict = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 台股權值個股</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"2330": "台積電", "2317": "鴻海", "2454": "聯發科", "2382": "廣達",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"2308": "台達電", "2881": "富邦金", "2891": "中信金", "2603": "長榮",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"3231": "緯創", "3711": "日月光投控", "2303": "聯電", "2882": "國泰金",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"2886": "兆豐金", "2002": "中鋼", "1301": "台塑", "1303": "南亞",</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 台股 ETF</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"0050": "元大台灣50", "0056": "元大高股息", "006208": "富邦台50",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00713": "元大台灣高息低波", "00878": "國泰永續高股息", "00919": "群益台灣精選高息",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00929": "復華台灣科技優息", "009816": "凱基台灣TOP 50", "00936": "台新永續高息中小",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00939": "統一台灣高息動能", "00940": "元大台灣價值高息", "00943": "兆豐電子高息等權",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00944": "野村趨勢動能高息", "00946": "群益半導體收益",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00980A": "主動野村臺灣優選", "00981A": "主動統一台股增長", "00982A": "主動群益台灣強棒",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00983A": "主動中信ARK創新", "00984A": "主動安聯台灣高息", "00985A": "主動野村台灣50",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00986A": "主動台新龍頭成長", "00980D": "主動聯博投等入息",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00646": "元大S&amp;P500", "00662": "富邦NASDAQ", "00668": "國泰美國道瓊",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00830": "國泰費城半導體", "00757": "統一FANG+", "00770": "國泰北美科技",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00893": "國泰智能電動車", "00895": "富邦未來車", "00924": "復華美國標普500成長",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"009814": "富邦標普500", "009806": "台新標普500", "00680L": "元大美債20正2",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00645": "富邦日本", "00661": "元大日經225", "00733": "富邦臺灣中小",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00652": "富邦印度", "00885": "富邦越南",<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"0061": "元大寶滬深", "00636": "國泰中國A50", "00639": "富邦深100",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00752": "中信中國50", "00882": "中信中國高股息", "00650L": "復華香港正2",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00762": "元大全球人工智慧", "00851": "台新全球AI", "00861": "元大全球未來通訊",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00876": "元大全球5G", "00891": "中信關鍵半導體", "00892": "富邦台灣半導體",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00881": "國泰台灣5G+", "00904": "新光臺灣半導體30", "00911": "兆豐洲際半導體",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00933B": "國泰10Y+金融債", "00679B": "元大美債20年", "00687B": "國泰20年美債",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"00772B": "中信高評級公司債", "00773B": "中信優先金融債", "00720B": "元大投資級公司債",</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 美股 ETF 與 個股巨頭</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"SPY": "SPDR標普500", "VOO": "Vanguard標普500", "IVV": "iShares核心標普500",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"QQQ": "Invesco納斯達克100", "VT": "Vanguard全世界股票", "VTI": "Vanguard整體股市",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"ARKK": "方舟創新", "SOXX": "iShares半導體", "TQQQ": "ProShares三倍做多",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"AAPL": "蘋果公司", "MSFT": "微軟", "TSLA": "特斯拉", "NVDA": "輝達",<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"GOOGL": "Alphabet", "AMZN": "亞馬遜", "META": "Meta (臉書)", "TSM": "台積電 (ADR)",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>"AMD": "超微半導體", "AVGO": "博通", "INTC": "英特爾", "NFLX": "網飛", "BRK-B": "波克夏"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const stockInput = document.getElementById('stockSelector');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const autocompleteList = document.getElementById('autocompleteList');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>stockInput.addEventListener('input', function() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let val = this.value.trim().toUpperCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>autocompleteList.innerHTML = '';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!val) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>autocompleteList.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let matchCount = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (const [symbol, name] of Object.entries(stockNameDict)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (symbol.includes(val) || name.toUpperCase().includes(val)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>matchCount++;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>let itemDiv = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>itemDiv.innerHTML = `&lt;strong&gt;${symbol}&lt;/strong&gt; - ${name}`;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>itemDiv.addEventListener('click', function() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>stockInput.value = symbol;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>autocompleteList.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>fetchRealData();<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>autocompleteList.appendChild(itemDiv);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (matchCount &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>autocompleteList.style.display = 'block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>autocompleteList.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.addEventListener('click', function (e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (e.target !== stockInput) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>autocompleteList.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>stockInput.addEventListener('keypress', function (e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (e.key === 'Enter') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>autocompleteList.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fetchRealData();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function formatDate(timestamp) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const d = new Date(timestamp * 1000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function resolveChineseName(actualSymbol, cleanSymbol) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const searchUrl = `https://query2.finance.yahoo.com/v1/finance/search?q=${cleanSymbol}&amp;lang=zh-Hant-TW&amp;region=TW`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(searchUrl)}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let res = await fetch(proxyUrl);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let data = await res.json();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (data.quotes &amp;&amp; data.quotes.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>let zhName = data.quotes[0].longname || data.quotes[0].shortname;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (zhName) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>stockNameDict[cleanSymbol] = zhName;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>currentSymbolName = `${cleanSymbol}_${zhName}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>displayTitleName = `${cleanSymbol} ${zhName}`;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>document.getElementById('targetNameText').innerText = displayTitleName;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if(myChart) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>let activeBtn = document.querySelector('.time-filters button.active');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>let daysToView = parseInt(activeBtn.getAttribute('data-days')) || 1260;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>updateChart(daysToView, activeBtn);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} catch (error) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>console.warn("無法取得在地化中文名稱", error);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function displayTargetName(actualSymbol, rawDataMeta) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const displayDiv = document.getElementById('targetNameDisplay');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const textSpan = document.getElementById('targetNameText');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let cleanSymbol = actualSymbol.split('.')[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let friendlyName = stockNameDict[cleanSymbol] || rawDataMeta.shortName || rawDataMeta.longName || "";</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>currentSymbolName = `${cleanSymbol}_${friendlyName}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>displayTitleName = `${cleanSymbol} ${friendlyName}`;<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>textSpan.innerText = displayTitleName;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>displayDiv.style.display = 'block';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!stockNameDict[cleanSymbol]) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>resolveChineseName(actualSymbol, cleanSymbol);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function displayStockInfo(meta, events, latestClose) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const safeClose = latestClose !== undefined ? latestClose : 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const currentPrice = meta.regularMarketPrice ? meta.regularMarketPrice.toFixed(2) : safeClose.toFixed(2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const firstTradeDate = meta.firstTradeDate ? formatDate(meta.firstTradeDate) : '無資料';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let latestDiv = '無配息紀錄';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (events &amp;&amp; events.dividends) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const divObj = events.dividends;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const timestamps = Object.keys(divObj).map(Number);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (timestamps.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const latestTime = Math.max(...timestamps);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const amount = divObj[latestTime].amount;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>latestDiv = amount.toFixed(3) + ' 元';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('infoListDate').innerText = firstTradeDate;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('infoPrice').innerText = currentPrice;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('infoDiv').innerText = latestDiv;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('stockInfoCards').style.display = 'flex';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function fetchRealData() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const rawInput = document.getElementById('stockSelector').value.trim().toUpperCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const baseSymbol = rawInput.split('.')[0].split(' ')[0];<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!baseSymbol) return;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const loadingDiv = document.getElementById('loading');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const buttons = document.querySelectorAll('.time-filters button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let activeBtn = document.querySelector('.time-filters button.active') || document.querySelector('.time-filters button:last-child');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let daysToView = parseInt(activeBtn.getAttribute('data-days')) || 1260;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (stockCache[baseSymbol]) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fullDatabase = stockCache[baseSymbol].dataObj;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>displayTargetName(stockCache[baseSymbol].actualSymbol, stockCache[baseSymbol].meta);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>displayStockInfo(stockCache[baseSymbol].meta, stockCache[baseSymbol].events, fullDatabase.data[fullDatabase.data.length - 1]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateChart(daysToView, activeBtn);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>loadingDiv.style.display = 'block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('targetNameDisplay').style.display = 'none';<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('stockInfoCards').style.display = 'none';<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('customLegend').innerHTML = '';<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('exportTitle').style.display = 'none';<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>buttons.forEach(btn =&gt; btn.disabled = true);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 決定需要平行測試的後綴清單</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let symbolsToTry = [baseSymbol];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (/^\d/.test(baseSymbol) &amp;&amp; !rawInput.includes('.')) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 無論何種台股特徵，皆平行發送 .TW 與 .TWO</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>symbolsToTry = [baseSymbol + '.TW', baseSymbol + '.TWO'];<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else if (rawInput.includes('.')) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>symbolsToTry = [rawInput];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// 【核心修改】：將所有可能性轉化為 Promise，使用平行處理光速抓取</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let fetchPromises = symbolsToTry.map(async (sym) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${sym}?interval=1d&amp;range=5y&amp;events=div`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let data = null;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>let res = await fetch(`https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if(res.ok) data = await res.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} catch(e) { console.warn("Proxy 1 timeout"); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if(!data || !data.chart || !data.chart.result) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>let res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if(res.ok) data = await res.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} catch(e) { console.warn("Proxy 2 timeout"); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (data &amp;&amp; data.chart &amp;&amp; data.chart.result &amp;&amp;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>data.chart.result[0].timestamp &amp;&amp;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>data.chart.result[0].timestamp.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return { rawData: data, actualSymbol: sym };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>throw new Error("Invalid or empty data");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let rawData = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let actualSymbol = "";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Promise.any 魔法：只要 .TW 或是 .TWO 有一個瞬間回傳成功，就立刻採用並拋棄失敗者！</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const fastResult = await Promise.any(fetchPromises);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>rawData = fastResult.rawData;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>actualSymbol = fastResult.actualSymbol;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} catch (error) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>rawData = null; // 全部路線皆失敗</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!rawData) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadingDiv.innerHTML = "&lt;i class='fas fa-times-circle'&gt;&lt;/i&gt; 抓取資料失敗，請確認代號是否正確。";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadingDiv.style.backgroundColor = "#fadbd8";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadingDiv.style.color = "#c0392b";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>buttons.forEach(btn =&gt; btn.disabled = false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const result = rawData.chart.result[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const meta = result.meta;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const events = result.events;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const timestamps = result.timestamp;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const closePrices = result.indicators.quote[0].close;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let tempData = { data: [], labels: [] };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>for(let i = 0; i &lt; timestamps.length; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if(closePrices &amp;&amp; closePrices[i] !== null &amp;&amp; closePrices[i] !== undefined) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>tempData.labels.push(formatDate(timestamps[i]));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>tempData.data.push(closePrices[i]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (tempData.data.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>throw new Error("此代號查無有效歷史股價。");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>stockCache[baseSymbol] = { dataObj: tempData, meta: meta, events: events, actualSymbol: actualSymbol };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>fullDatabase = tempData;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadingDiv.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadingDiv.innerHTML = "&lt;i class='fas fa-space-shuttle'&gt;&lt;/i&gt; 啟動平行抓取引擎，光速連線中...";<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadingDiv.style.backgroundColor = "var(--loading-bg)";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadingDiv.style.color = "#e67e22";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>buttons.forEach(btn =&gt; btn.disabled = false);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>displayTargetName(actualSymbol, meta);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>displayStockInfo(meta, events, tempData.data[tempData.data.length - 1]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>updateChart(daysToView, activeBtn);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} catch (error) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadingDiv.innerHTML = "&lt;i class='fas fa-exclamation-triangle'&gt;&lt;/i&gt; 資料解析失敗。";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadingDiv.style.backgroundColor = "#fadbd8";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadingDiv.style.color = "#c0392b";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>console.error("API 解析錯誤:", error);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>buttons.forEach(btn =&gt; btn.disabled = false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function calculateRegression(data) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let n = data.length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (n === 0) return { slope: 0, intercept: 0 };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; n; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>sumX += i; sumY += data[i]; sumXY += i * data[i]; sumX2 += i * i;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let intercept = (sumY - slope * sumX) / n;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return { slope, intercept };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function calculateSD(data, slope, intercept) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let n = data.length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (n &lt;= 1) return 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let sumSqDiff = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; n; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let predicted = slope * i + intercept;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let diff = data[i] - predicted;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>sumSqDiff += diff * diff;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return Math.sqrt(sumSqDiff / n);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function calculateSMA(data, period) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let sma = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; data.length; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (i &lt; period - 1) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>sma.push(null);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>let sum = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>for (let j = 0; j &lt; period; j++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>sum += data[i - j];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>sma.push(sum / period);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return sma;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const customCanvasBackgroundColor = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>id: 'customCanvasBackgroundColor',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>beforeDraw: (chart, args, options) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const {ctx} = chart;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ctx.save();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ctx.globalCompositeOperation = 'destination-over';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const isDark = document.documentElement.getAttribute('data-theme') === 'dark';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ctx.fillStyle = isDark ? '#1e1e1e' : '#ffffff';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ctx.fillRect(0, 0, chart.width, chart.height);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ctx.restore();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function generateCustomLegend(chart) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const legendContainer = document.getElementById('customLegend');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>legendContainer.innerHTML = '';<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const row1 = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>row1.className = 'legend-row';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const row2 = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>row2.className = 'legend-row';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const datasets = chart.data.datasets;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>datasets.forEach((dataset, index) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const item = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>item.className = 'legend-item';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (chart.isDatasetVisible(index) === false) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>item.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const box = document.createElement('span');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box.className = 'legend-box';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (dataset.borderDash &amp;&amp; dataset.borderDash.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>box.classList.add('dashed');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>box.style.borderColor = dataset.borderColor;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>box.style.backgroundColor = dataset.borderColor;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const text = document.createTextNode(dataset.label);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>item.appendChild(box);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>item.appendChild(text);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>item.onclick = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const isVisible = chart.isDatasetVisible(index);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (isVisible) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>chart.hide(index);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>item.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>chart.show(index);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>item.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (index &lt;= 4) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>row1.appendChild(item);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>row2.appendChild(item);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>legendContainer.appendChild(row1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>legendContainer.appendChild(row2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function updateChart(daysToView, buttonElement) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(buttonElement) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let buttons = document.querySelectorAll('.time-filters button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>buttons.forEach(btn =&gt; btn.classList.remove('active'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>buttonElement.classList.add('active');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const totalAvailableDays = fullDatabase.data.length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(totalAvailableDays === 0) return;<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const fullMA20 = calculateSMA(fullDatabase.data, 20);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const fullMA60 = calculateSMA(fullDatabase.data, 60);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const fullMA120 = calculateSMA(fullDatabase.data, 120);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const fullMA240 = calculateSMA(fullDatabase.data, 240);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const actualDaysToView = Math.min(daysToView, totalAvailableDays);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const sliceStart = totalAvailableDays - actualDaysToView;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const currentData = fullDatabase.data.slice(sliceStart);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const currentLabels = fullDatabase.labels.slice(sliceStart);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const currentMA20 = fullMA20.slice(sliceStart);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const currentMA60 = fullMA60.slice(sliceStart);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const currentMA120 = fullMA120.slice(sliceStart);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const currentMA240 = fullMA240.slice(sliceStart);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const reg = calculateRegression(currentData);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const sd = calculateSD(currentData, reg.slope, reg.intercept);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let trendLine = [], optLine1 = [], optLine2 = [], pesLine1 = [], pesLine2 = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; actualDaysToView; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let tl = reg.slope * i + reg.intercept;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>trendLine.push(tl);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>optLine2.push(tl + 2 * sd);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>optLine1.push(tl + 1 * sd);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>pesLine1.push(tl - 1 * sd);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>pesLine2.push(tl - 2 * sd);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const validMA20 = currentMA20.filter(v =&gt; v !== null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const validMA60 = currentMA60.filter(v =&gt; v !== null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const validMA120 = currentMA120.filter(v =&gt; v !== null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const validMA240 = currentMA240.filter(v =&gt; v !== null);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const allVisibleValues = [...currentData, ...optLine2, ...pesLine2, ...validMA20, ...validMA60, ...validMA120, ...validMA240];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const minVal = Math.min(...allVisibleValues);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const maxVal = Math.max(...allVisibleValues);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const buffer = (maxVal - minVal) * 0.05 || 1;<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const isDark = document.documentElement.getAttribute('data-theme') === 'dark';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const chartTextColor = isDark ? '#aaaaaa' : '#7f8c8d';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const chartTitleColor = isDark ? '#ffffff' : '#2c3e50';<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const chartGridColor = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const titleElement = document.getElementById('exportTitle');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>titleElement.innerText = `【${displayTitleName || '載入中...'}】 位階分析 (過去 ${actualDaysToView} 個交易日)`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>titleElement.style.display = 'block';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ctx = document.getElementById('lohasChart').getContext('2d');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (myChart) myChart.destroy();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const datasets = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ label: '實際股價', data: currentData, borderColor: 'rgba(41, 128, 185, 1)', borderWidth: 2, fill: false, pointRadius: 0, tension: 0.1 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ label: '20MA (月線)', data: currentMA20, borderColor: 'rgba(155, 89, 182, 0.8)', borderWidth: 1.5, fill: false, pointRadius: 0, tension: 0.2 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ label: '60MA (季線)', data: currentMA60, borderColor: 'rgba(241, 196, 15, 0.8)', borderWidth: 1.5, fill: false, pointRadius: 0, tension: 0.2 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ label: '120MA (半年線)', data: currentMA120, borderColor: 'rgba(52, 73, 94, 0.8)', borderWidth: 1.5, fill: false, pointRadius: 0, tension: 0.2 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ label: '240MA (年線)', data: currentMA240, borderColor: 'rgba(230, 126, 34, 0.9)', borderWidth: 1.5, fill: false, pointRadius: 0, tension: 0.2 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ label: '極樂觀 (+2SD) [賣出區]', data: optLine2, borderColor: 'rgba(231, 76, 60, 1)', borderWidth: 3, fill: false, pointRadius: 0 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ label: '樂觀 (+1SD)', data: optLine1, borderColor: 'rgba(231, 76, 60, 0.3)', borderWidth: 1, borderDash: [5, 5], fill: false, pointRadius: 0 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ label: '趨勢線 (TL)', data: trendLine, borderColor: 'rgba(149, 165, 166, 0.8)', borderWidth: 2, fill: false, pointRadius: 0 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ label: '悲觀 (-1SD)', data: pesLine1, borderColor: 'rgba(39, 174, 96, 0.3)', borderWidth: 1, borderDash: [5, 5], fill: false, pointRadius: 0 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{ label: '極悲觀 (-2SD) [買進區]', data: pesLine2, borderColor: 'rgba(39, 174, 96, 1)', borderWidth: 3, fill: false, pointRadius: 0 }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>myChart = new Chart(ctx, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>type: 'line',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>data: { labels: currentLabels, datasets: datasets },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>plugins: [customCanvasBackgroundColor],<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>options: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>responsive: true,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>interaction: { mode: 'index', intersect: false },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plugins: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>title: { display: false },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>legend: { display: false }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>scales: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>x: { ticks: { maxTicksLimit: 10, color: chartTextColor }, grid: { color: chartGridColor } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>y: { min: minVal - buffer, max: maxVal + buffer, ticks: { color: chartTextColor }, grid: { color: chartGridColor } }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>generateCustomLegend(myChart);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function downloadChart() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!myChart) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>alert("請先搜尋並產出圖表後再點擊下載！");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const exportWrapper = document.getElementById('exportWrapper');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const isDark = document.documentElement.getAttribute('data-theme') === 'dark';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const bgColor = isDark ? '#1e1e1e' : '#ffffff';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const today = new Date();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const dateStr = `${today.getFullYear()}${(today.getMonth()+1).toString().padStart(2,'0')}${today.getDate().toString().padStart(2,'0')}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let safeName = currentSymbolName.replace(/[^a-zA-Z0-9\u4e00-\u9fa5_]/g, '') || "股票";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>html2canvas(exportWrapper, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>backgroundColor: bgColor,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scale: 2<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}).then(canvas =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const a = document.createElement('a');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>a.href = canvas.toDataURL('image/png');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>a.download = `五線譜分析_${safeName}_${dateStr}.png`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.body.appendChild(a);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>a.click();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.body.removeChild(a);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>window.onload = function() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>fetchRealData();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
